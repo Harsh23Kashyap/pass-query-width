@@ -1,0 +1,549 @@
+{
+ "validator": "validate/validate_extension.py",
+ "run_dir": "results/extension",
+ "inputs": {
+  "results/extension/seed101-narrow.npz": "2e7a855ca6342d861402844935593d2894bd039a246244d40e3631edc72f7ee6",
+  "results/extension/seed101-medium.npz": "cd81794d948809d40b139214ef66983c6b5905e1a7643b19f35be2e8d997544f",
+  "results/extension/seed101-wide.npz": "c2dcceaf3891c3ce24b1603453a19ea895aa9b4b8014b4e3aa5675fe12df1afa",
+  "results/extension/seed102-narrow.npz": "6dc9cf17adae1be05e10d40e70f21e23bf551b01634893f5165a3ccfa3cfa19e",
+  "results/extension/seed102-medium.npz": "902a83bdacdc84bd5c09aa4883825f4c1f8de18a2e3a3d884ae7aeea604b96cb",
+  "results/extension/seed102-wide.npz": "0bb42579e357507336ab4a57c86c3548a2c21f239a8b1b39dcdd965f4a205cbc",
+  "results/extension/seed103-narrow.npz": "b043dae41af85ed92f8fd83d11ec63e4d53d0126b12daab58fc2510ca2b975a0",
+  "results/extension/seed103-medium.npz": "ef7c84effdda97b50b6f8dd0fb260021472681a7e97fe122d2585a6e3cfa336e",
+  "results/extension/seed103-wide.npz": "e8e62a6fddbb5ed4c2012cfc3001f44dee19ea6ff37c71533a94b41596d44e75",
+  "results/extension/summary.json": "be856d90b748765d793c9a443f5751e40e3d049175d76eae754563e5344686dd",
+  "results/extension-analysis.json": "a12c95f05cf1e49396c206df5fa5b5df4a71141542b878c10e8e9a13c29b6615",
+  "../../cache/datasets/nyc-tlc-yellow-2019-01/yellow_tripdata_2019-01.parquet": "3ad95f39714bfc9864219e69e577f119925c6ba32d384ac68d40bdad1dc7726d"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "parquet sha256 matches PROTOCOL.md",
+   "ok": true,
+   "detail": "3ad95f39714bfc9864219e69e577f119925c6ba32d384ac68d40bdad1dc7726d"
+  },
+  {
+   "name": "endpoint convention inferred from truth",
+   "ok": true,
+   "detail": "half-open [lo, hi)"
+  },
+  {
+   "name": "row count",
+   "ok": true,
+   "detail": "7696617 rows"
+  },
+  {
+   "name": "101/medium counts",
+   "ok": true,
+   "detail": "400 queries"
+  },
+  {
+   "name": "101/medium cohort identical across seeds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "101/medium endpoints valid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "101/medium width rule",
+   "ok": true,
+   "detail": "width 121766 to 480587"
+  },
+  {
+   "name": "101/medium truth equals independent prefix sum",
+   "ok": true,
+   "detail": "max rel diff 0.00e+00"
+  },
+  {
+   "name": "101/medium errors finite and non-negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "101/medium exact share in [0, 1]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "101/narrow counts",
+   "ok": true,
+   "detail": "400 queries"
+  },
+  {
+   "name": "101/narrow cohort identical across seeds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "101/narrow endpoints valid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "101/narrow width rule",
+   "ok": true,
+   "detail": "width 12061 to 59994"
+  },
+  {
+   "name": "101/narrow truth equals independent prefix sum",
+   "ok": true,
+   "detail": "max rel diff 0.00e+00"
+  },
+  {
+   "name": "101/narrow errors finite and non-negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "101/narrow exact share in [0, 1]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "101/wide counts",
+   "ok": true,
+   "detail": "400 queries"
+  },
+  {
+   "name": "101/wide cohort identical across seeds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "101/wide endpoints valid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "101/wide width rule",
+   "ok": true,
+   "detail": "max width 7636640"
+  },
+  {
+   "name": "101/wide truth equals independent prefix sum",
+   "ok": true,
+   "detail": "max rel diff 0.00e+00"
+  },
+  {
+   "name": "101/wide errors finite and non-negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "101/wide exact share in [0, 1]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "102/medium counts",
+   "ok": true,
+   "detail": "400 queries"
+  },
+  {
+   "name": "102/medium cohort identical across seeds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "102/medium endpoints valid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "102/medium width rule",
+   "ok": true,
+   "detail": "width 121766 to 480587"
+  },
+  {
+   "name": "102/medium truth equals independent prefix sum",
+   "ok": true,
+   "detail": "max rel diff 0.00e+00"
+  },
+  {
+   "name": "102/medium errors finite and non-negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "102/medium exact share in [0, 1]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "102/narrow counts",
+   "ok": true,
+   "detail": "400 queries"
+  },
+  {
+   "name": "102/narrow cohort identical across seeds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "102/narrow endpoints valid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "102/narrow width rule",
+   "ok": true,
+   "detail": "width 12061 to 59994"
+  },
+  {
+   "name": "102/narrow truth equals independent prefix sum",
+   "ok": true,
+   "detail": "max rel diff 0.00e+00"
+  },
+  {
+   "name": "102/narrow errors finite and non-negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "102/narrow exact share in [0, 1]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "102/wide counts",
+   "ok": true,
+   "detail": "400 queries"
+  },
+  {
+   "name": "102/wide cohort identical across seeds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "102/wide endpoints valid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "102/wide width rule",
+   "ok": true,
+   "detail": "max width 7636640"
+  },
+  {
+   "name": "102/wide truth equals independent prefix sum",
+   "ok": true,
+   "detail": "max rel diff 0.00e+00"
+  },
+  {
+   "name": "102/wide errors finite and non-negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "102/wide exact share in [0, 1]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "103/medium counts",
+   "ok": true,
+   "detail": "400 queries"
+  },
+  {
+   "name": "103/medium cohort identical across seeds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "103/medium endpoints valid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "103/medium width rule",
+   "ok": true,
+   "detail": "width 121766 to 480587"
+  },
+  {
+   "name": "103/medium truth equals independent prefix sum",
+   "ok": true,
+   "detail": "max rel diff 0.00e+00"
+  },
+  {
+   "name": "103/medium errors finite and non-negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "103/medium exact share in [0, 1]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "103/narrow counts",
+   "ok": true,
+   "detail": "400 queries"
+  },
+  {
+   "name": "103/narrow cohort identical across seeds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "103/narrow endpoints valid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "103/narrow width rule",
+   "ok": true,
+   "detail": "width 12061 to 59994"
+  },
+  {
+   "name": "103/narrow truth equals independent prefix sum",
+   "ok": true,
+   "detail": "max rel diff 0.00e+00"
+  },
+  {
+   "name": "103/narrow errors finite and non-negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "103/narrow exact share in [0, 1]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "103/wide counts",
+   "ok": true,
+   "detail": "400 queries"
+  },
+  {
+   "name": "103/wide cohort identical across seeds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "103/wide endpoints valid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "103/wide width rule",
+   "ok": true,
+   "detail": "max width 7636640"
+  },
+  {
+   "name": "103/wide truth equals independent prefix sum",
+   "ok": true,
+   "detail": "max rel diff 0.00e+00"
+  },
+  {
+   "name": "103/wide errors finite and non-negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "103/wide exact share in [0, 1]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "summary has 9 rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "101/narrow summary row recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "101/medium summary row recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "101/wide summary row recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "102/narrow summary row recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "102/medium summary row recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "102/wide summary row recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "103/narrow summary row recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "103/medium summary row recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "103/wide summary row recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "narrow pooled values recomputed",
+   "ok": true,
+   "detail": "R 1.0207, PASS lower 611 of 1200"
+  },
+  {
+   "name": "narrow per-seed R recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "medium pooled values recomputed",
+   "ok": true,
+   "detail": "R 1.3729, PASS lower 695 of 1200"
+  },
+  {
+   "name": "medium per-seed R recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "wide pooled values recomputed",
+   "ok": true,
+   "detail": "R 3.8981, PASS lower 959 of 1200"
+  },
+  {
+   "name": "wide per-seed R recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "narrow bootstrap 95% interval reproduced within 0.03 on log scale",
+   "ok": true,
+   "detail": "ours 0.9191 to 1.1322; reported 0.9191 to 1.1322; resampling scheme is our reading of PROTOCOL.md"
+  },
+  {
+   "name": "medium bootstrap 95% interval reproduced within 0.03 on log scale",
+   "ok": true,
+   "detail": "ours 1.2274 to 1.5286; reported 1.2260 to 1.5306; resampling scheme is our reading of PROTOCOL.md"
+  },
+  {
+   "name": "wide bootstrap 95% interval reproduced within 0.03 on log scale",
+   "ok": true,
+   "detail": "ours 3.5174 to 4.4176; reported 3.4978 to 4.4209; resampling scheme is our reading of PROTOCOL.md"
+  },
+  {
+   "name": "discordant-pair floor (50 each way, narrow)",
+   "ok": true,
+   "detail": "PASS lower 611.0, ST lower 589.0 of 1200.0"
+  },
+  {
+   "name": "primary verdict recomputed",
+   "ok": true,
+   "detail": "equivalence on narrow queries; supports the hypothesis"
+  },
+  {
+   "name": "primary value matches",
+   "ok": true,
+   "detail": "1.0206865803587244"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder PASS errors within one file",
+   "rejected": true
+  },
+  {
+   "name": "reorder query rows",
+   "rejected": true
+  },
+  {
+   "name": "score change: halve 100 PASS errors",
+   "rejected": true
+  },
+  {
+   "name": "membership change: replace one query",
+   "rejected": true
+  },
+  {
+   "name": "membership change: drop one query",
+   "rejected": true
+  },
+  {
+   "name": "label flip: swap ST and PASS",
+   "rejected": true
+  },
+  {
+   "name": "label flip: swap narrow and medium bins",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 1.0206865803587244,
+  "primary_ci95": [
+   0.9190641755049526,
+   1.1322030805131713
+  ],
+  "verdict": "equivalence on narrow queries; supports the hypothesis",
+  "bins": {
+   "narrow": {
+    "pairs": 1200.0,
+    "R": 1.0206865803587244,
+    "median_ST": 0.08059764000796515,
+    "median_PASS": 0.07896414194026025,
+    "median_exact_share": 0.0,
+    "pass_lower": 611.0,
+    "st_lower": 589.0,
+    "ties": 0.0
+   },
+   "medium": {
+    "pairs": 1200.0,
+    "R": 1.3729292003232405,
+    "median_ST": 0.021616844704184943,
+    "median_PASS": 0.015745054223550277,
+    "median_exact_share": 0.595212705055282,
+    "pass_lower": 695.0,
+    "st_lower": 505.0,
+    "ties": 0.0
+   },
+   "wide": {
+    "pairs": 1200.0,
+    "R": 3.898129560199363,
+    "median_ST": 0.009073168112234947,
+    "median_PASS": 0.0023275696644035906,
+    "median_exact_share": 0.9408847363265705,
+    "pass_lower": 959.0,
+    "st_lower": 241.0,
+    "ties": 0.0
+   }
+  },
+  "ci95": {
+   "narrow": [
+    0.9190641755049526,
+    1.1322030805131713
+   ],
+   "medium": [
+    1.2273625123495016,
+    1.5286403763120169
+   ],
+   "wide": [
+    3.5174122548137685,
+    4.417643573592142
+   ]
+  }
+ },
+ "not_checked": [
+  "query regeneration from seed 20261205 (generator details not in PROTOCOL.md)",
+  "ST and PASS estimates themselves (would need the producer's synopses); fidelity to the paper's partitioner"
+ ]
+}

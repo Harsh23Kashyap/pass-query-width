@@ -1,0 +1,19 @@
+{
+ "label": "actual local execution",
+ "slice": "development",
+ "n_rows": 7696617,
+ "n_queries": 400,
+ "query_seed": 1000,
+ "synopsis_seed": 0,
+ "rate": 0.005,
+ "k": 64,
+ "pass_leaves": 64,
+ "pass_opt_seconds": 1.95,
+ "median_rel_err": {
+  "US": 0.0126159088382315,
+  "ST": 0.0074239829592384204,
+  "PASS": 0.0021848636081126197
+ },
+ "median_exact_share_pass": 0.9464631095439595,
+ "seconds_total": 4.8
+}

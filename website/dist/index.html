@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>PASS and query width: a NYC taxi study</title>
+  <meta name="description" content="Where PASS beats stratified sampling on NYC taxi SUM queries, and where it does not, with every saved query open for inspection.">
+  <script type="module" crossorigin src="/pass-query-width/assets/main-BtJ7QbDc.js"></script>
+  <link rel="stylesheet" crossorigin href="/pass-query-width/assets/main-Csz8nUk6.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">An independent study of PASS, a synopsis for approximate range queries</p>
+  </header>
+  <main id="main">
+    <div id="app">
+      <section class="lead" aria-labelledby="question">
+        <h1 id="question">Does PASS still beat stratified sampling when a query is narrower than one partition?</h1>
+        <div class="lead-grid">
+          <div>
+            <h2>What the paper reported: wide queries on NYC taxi SUM</h2>
+            <p>PASS (arXiv 2103.15994, SIGMOD 2021) splits the data into partitions, stores an exact total for each, and keeps a stratified sample inside them. For SUM queries over the January 2019 NYC taxi trips, with a 0.5% sample and 64 partitions, it reported a median relative error of 0.044%, against 0.8% for stratified sampling (ST).</p>
+          </div>
+          <div>
+            <h2>Our result: narrow queries, 0.1 to 0.5 leaves wide</h2>
+            <p>When a query is narrower than one partition there is no exact total to read. In our reimplementation the two methods were then equally accurate: ST error divided by PASS error was <strong class="num">1.021</strong>, 95% interval 0.919 to 1.132, over 1200 query and synopsis pairs.</p>
+          </div>
+          <div>
+            <h2>Control: wide queries in the same code</h2>
+            <p>On wide queries the same code kept the paper's ordering: the ratio was 3.898, 95% interval 3.498 to 4.421, over 1200 pairs.</p>
+          </div>
+        </div>
+        <p class="example" id="lead-example"></p>
+        <p><a class="action" href="#inspect">Inspect a saved query</a></p>
+      </section>
+
+      <section aria-labelledby="inspect-h" id="inspect" tabindex="-1">
+        <h2 id="inspect-h">Inspect one saved query</h2>
+        <p class="muted">Choose a query width and a query number. Every value below is read from the saved run; nothing is recomputed in the browser. The strip shows the month's 7,696,617 trips in pickup order, cut into the 64 equal-depth strata ST uses.</p>
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+        <div id="error" hidden>
+          <p>The saved queries could not be loaded. The panel and chart need <code>data.json</code> from the same folder; check the connection and try again.</p>
+          <button id="retry" type="button">Retry</button>
+        </div>
+        <div class="panel" id="panel"></div>
+      </section>
+
+      <section aria-labelledby="chart-h">
+        <h2 id="chart-h">Extension: the PASS advantage at three query widths</h2>
+        <p class="muted">Each point is the ratio of ST to PASS median relative error over 1200 query and synopsis pairs, with its 95% bootstrap interval, placed at the median share of the answer PASS read from exact totals.</p>
+        <figure class="chart" id="chart"></figure>
+      </section>
+
+      <details>
+        <summary>Extension results by query width</summary>
+        <div class="disclosure">
+          <h3>Narrow queries, 0.1 to 0.5 leaves wide</h3>
+          <p>Ratio 1.021, 95% interval 0.919 to 1.132, over 1200 query and synopsis pairs. The interval sits inside the preregistered equivalence band, so the two methods were equally accurate here. Median relative error was 8.06% for ST and 7.90% for PASS; PASS was lower on 611 of 1200 pairs and ST on 589 of 1200. The median share of the answer read from exact leaf aggregates was 0.0. Ratios for the three synopsis seeds were 1.018, 1.096 and 0.890.</p>
+          <h3>Medium queries, 1 to 4 leaves wide</h3>
+          <p>Ratio 1.373, 95% interval 1.226 to 1.531. Median error was 2.16% for ST and 1.57% for PASS. The interval does not settle which side of either preset threshold the medium bin falls on.</p>
+          <h3>Wide queries, both endpoints uniform over rows</h3>
+          <p>Ratio 3.898, 95% interval 3.498 to 4.421. Median error was 0.907% for ST and 0.233% for PASS, and PASS was lower on 959 of 1200 pairs.</p>
+          <h3>Exact share across the three widths</h3>
+          <p>The median exact share rose from 0.0 on narrow queries to 0.595 on medium and 0.941 on wide queries, in step with the ratio.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Reproduction of the paper's NYC taxi column</summary>
+        <div class="disclosure">
+          <h3>Wide queries on a 400-query development slice, one synopsis seed</h3>
+          <p>Median relative error was US 1.26%, ST 0.74% and PASS 0.218%, against reported values of 1.0%, 0.8% and 0.044%. The ordering uniform sampling, then ST, then PASS reproduced. Our PASS error is about five times the reported value: we use a greedy partitioner and a same-storage proportional allocation in place of the paper's dynamic program, so we compare methods inside our code, not against the paper's absolute numbers.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Methods and limits</summary>
+        <div class="disclosure">
+          <h3>Setup shared by every run</h3>
+          <p>The data are 7,696,617 NYC yellow taxi trips from January 2019, with a 0.5% sample and 64 partitions. Each query is a SUM of trip distance over a range of pickup times. The authors released no code; everything here comes from our own numpy implementation.</p>
+          <h3>Limits</h3>
+          <ul>
+            <li>Our PASS is an approximation of the paper's: bisection with greedy leaf growth, no delta floor, proportional allocation.</li>
+            <li>One dataset column, one aggregate, one sample rate and one partition count.</li>
+            <li>The narrow result says PASS gains nothing when no exact total applies, as we built it. The paper's dynamic program might place boundaries that change this; we did not test it.</li>
+          </ul>
+          <h3>Not run</h3>
+          <p>AQP++, the PASS-ESS allocation, COUNT and AVG, the Intel and Instacart columns, and the paper's dynamic program were not run.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Evidence and checks</summary>
+        <div class="disclosure">
+          <h3>Separate validator on the extension outputs</h3>
+          <p>A separate validator passed 88 of 88 checks and rejected 7 of 7 planted corruptions. It recomputed the truth from its own prefix sum over the parquet file and does not import our implementation.</p>
+          <h3>Rerun of the sealed runner</h3>
+          <p>A rerun of the sealed runner in the same locked environment matched 81 of 81 fields within 1e-12. It used the same virtual environment, not a freshly built one.</p>
+          <h3>Exported query cards</h3>
+          <p>The export button in the query panel writes a JSON card with the package version, the data hash and the claim ids it relies on. <code>tools/check_export.py</code> accepts a card only if every value matches the published data.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Sources and licenses</summary>
+        <div class="disclosure">
+          <ul>
+            <li>Paper: Liang, Sintos, Shang, Krishnan. Combining Aggregation and Sampling (Nearly) Optimally for Approximate Query Processing. SIGMOD 2021, arXiv 2103.15994. <a href="https://arxiv.org/abs/2103.15994">arxiv.org/abs/2103.15994</a></li>
+            <li>Data: NYC Taxi and Limousine Commission yellow taxi trip records, January 2019, the public parquet file at <a href="https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2019-01.parquet">d37ci6vzurychx.cloudfront.net</a>. The TLC terms of use page did not load for a script, so the terms are unchecked.</li>
+            <li>Interface review used the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Combining Aggregation and Sampling (Nearly) Optimally for Approximate Query Processing (PASS); not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/pass-query-width">Source and supplied research evidence</a></p></body>
+</html>

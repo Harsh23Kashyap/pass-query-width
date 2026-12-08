@@ -1,0 +1,15 @@
+{
+  "name": "pass-query-width",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "data": "../environment/.venv/bin/python build/project_data.py",
+    "build": "npm run data && vite build",
+    "check": "../environment/.venv/bin/python build/check_projection.py",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "vite": "^7.2.0"
+  }
+}

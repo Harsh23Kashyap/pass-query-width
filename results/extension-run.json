@@ -1,0 +1,22 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- python3 -c <run_with_receipt([environment/.venv/bin/python, scripts/run_extension.py], results/extension-1.receipt.json.gz)>; then the same for scripts/analyze_extension.py into results/extension-analysis.receipt.json.gz",
+ "started": "2026-12-05T16:50:55+0530",
+ "finished": "2026-12-05T16:56:20+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/summary.json",
+  "results/extension/progress.jsonl",
+  "results/extension/seed101-narrow.npz",
+  "results/extension/seed101-medium.npz",
+  "results/extension/seed101-wide.npz",
+  "results/extension/seed102-narrow.npz",
+  "results/extension/seed102-medium.npz",
+  "results/extension/seed102-wide.npz",
+  "results/extension/seed103-narrow.npz",
+  "results/extension/seed103-medium.npz",
+  "results/extension/seed103-wide.npz",
+  "results/extension-analysis.json"
+ ],
+ "receipts": 2
+}

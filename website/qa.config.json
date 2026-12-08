@@ -1,0 +1,127 @@
+{
+ "base": "/",
+ "readySelector": "#app[data-ready]",
+ "retrySelector": "#retry",
+ "errorSelector": "#error",
+ "storageKeys": [
+  "pass-width-prefs"
+ ],
+ "steps": [
+  {
+   "name": "choose wide queries",
+   "actions": [
+    {
+     "select": [
+      "#bin",
+      "wide"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#case-title",
+      "Wide, endpoints uniform over rows: query 1 of 400"
+     ]
+    },
+    {
+     "count": [
+      "#seeds tbody tr",
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "name": "next query",
+   "actions": [
+    {
+     "click": "#next"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#case-title",
+      "query 2 of 400"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "type a query number",
+   "actions": [
+    {
+     "fill": [
+      "#query",
+      "400"
+     ]
+    },
+    {
+     "press": "Tab"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#case-title",
+      "query 400 of 400"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "next wraps to the first query",
+   "actions": [
+    {
+     "click": "#next"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#case-title",
+      "query 1 of 400"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open methods",
+   "actions": [
+    {
+     "click": "details:nth-of-type(3) summary"
+    }
+   ],
+   "expect": [
+    {
+     "visible": "details[open] .disclosure"
+    }
+   ]
+  }
+ ],
+ "motion": {
+  "reducedExpect": [
+   {
+    "hidden": "#play"
+   }
+  ],
+  "play": "#play",
+  "pausedExpect": [
+   {
+    "text": [
+     "#playstate",
+     "paused"
+    ]
+   }
+  ]
+ },
+ "export": {
+  "trigger": "#export",
+  "checker": "python3 website/tools/check_export.py {file}"
+ },
+ "colorSchemes": [
+  "dark"
+ ],
+ "minTabStops": 8
+}

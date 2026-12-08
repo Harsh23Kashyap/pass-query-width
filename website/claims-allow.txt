@@ -1,0 +1,4 @@
+# Structural numbers: citation year, arXiv id, license version
+2021
+2103.15994
+4.0

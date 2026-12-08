@@ -1,0 +1,6 @@
+US median 0.01262 95% CI [0.01179 0.01329]
+ST median 0.00742 95% CI [0.0066  0.00839]
+PASS median 0.00218 95% CI [0.00192 0.00251]
+log ST/PASS ratio CI [1.059 1.356] half-width 0.148 at n= 400
+n for half-width log(1.25): 178
+paired share PASS<ST: 0.79
