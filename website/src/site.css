@@ -113,3 +113,5 @@ th { font-weight: 500; }
 strong { font-weight: 500; color: var(--accent); }
 footer p { hyphens: manual; }
 @media (min-width: 48rem) { p, li, dd, td, th { hyphens: manual; } }
+
+.controls select { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
