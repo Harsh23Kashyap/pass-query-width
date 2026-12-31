@@ -1,5 +1,7 @@
 # PASS and query width: when do exact aggregates help?
 
+[Study website](https://harsh23kashyap.github.io/pass-query-width/)
+
 This is an independent study of one paper: Liang, Sintos, Shang and Krishnan, "Combining Aggregation and Sampling (Nearly) Optimally for Approximate Query Processing" (PASS), SIGMOD 2021, arXiv 2103.15994. The authors released no code, so everything here is a separate numpy implementation.
 
 ## Question
